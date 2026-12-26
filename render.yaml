@@ -1,0 +1,11 @@
+# Hospedagem gratuita do VFO no Render (site estático, sem servidor).
+services:
+  - type: web
+    runtime: static
+    name: velos-vfo
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
